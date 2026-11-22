@@ -1,11 +1,11 @@
 "use client";
 import { supabaseClient } from "../../../lib/supabase/client";
 import {  useState } from "react";
-// import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 const signup = () => {
   const supabase = supabaseClient();
-
+  const router = useRouter();
   // const [user, setUser] = useState([
   //   {
   //     email:"",
@@ -26,16 +26,16 @@ const signup = () => {
    console.log(response)
   };
 
-  // function login() {
-  //   router.push(`/login`);
-  // }
-//  console.log(user ,"ur dun");
+  function login() {
+    router.push(`/login`);
+  }
+ console.log(user ,"ur dun");
   return (
     <div>
       <input onChange={(e)=> handleValue(e)} placeholder="email"  name="email"/>
       <input onChange={(e)=> handleValue(e)} placeholder="password" name="password"/>
       <button onClick={signup}>signup</button>
-      {/* <button onClick={()=> login}>Login</button> */}
+     <button onClick={()=> login}>Login</button> 
     </div>
   );
 };
