@@ -4,8 +4,10 @@
 
 
 import{use, useState} from "react"; 
+import { supabaseClient } from "../../../lib/supabase/client";
 
 const Page = () =>{
+    const supabase = supabaseClient();
     const [userInfo , setUserInfo] = useState({
         email: "", 
         password: "",
@@ -24,7 +26,7 @@ const Page = () =>{
          }
     };
 
-    const supabase = supabaseClient();
+    
 
     const signIn = async()=>{
         const response = await supabase.auth.signUp({
